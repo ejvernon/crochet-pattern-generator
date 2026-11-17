@@ -13,6 +13,11 @@ set_site_information(
     )
 hide_debug_information()
 set_website_framed(False)
+add_website_css("""
+#drafter-body-- {
+width: 100%;
+margin-right: 0;
+}""")
 
 @dataclass
 class CrochetInstructions:
@@ -98,13 +103,13 @@ def index(state:State)->Page:
     """
     return Page(state,[
         Header("Crochet Pattern Builder"),
-        "What would you like to do?",
-        Button("Add a Row","stitch_instructions"),
-        Button("Update a Row","update_instructions"),
-        Button("Delete a Row","delete_instructions"),
-        Button("Insert Pattern Info","pattern_info"),
-        Button("Insert Additional Instructions","additional_instructions"),
-        Button("View Generated Instructions","final_crochet_instructions")
+        bold("What would you like to do?\n"),
+        change_margin(Button("Add a Row","stitch_instructions"),"5px"),
+        change_margin(Button("Update a Row","update_instructions"),"5px"),
+        change_margin(Button("Delete a Row","delete_instructions"),"5px"),
+        change_margin(Button("Insert Pattern Info","pattern_info"),"5px"),
+        change_margin(Button("Insert Additional Instructions","additional_instructions"),"5px"),
+        change_margin(Button("View Generated Instructions","final_crochet_instructions"),"5px")
         ])
         
 #initial version of index
@@ -189,10 +194,10 @@ def stitch_instructions(state:State)->Page:
     """
     return Page(state,[
         Header("Input Row/Stitch Details"),
-        "What Row Are You Working On?",
-        TextBox("row"),
-        "Write This Row's Instructions",
-        TextBox("instructions"),
+        bold("What Row Are You Working On?\n"),
+        change_margin(TextBox("row"),"10px"),
+        change_margin(bold("\nWrite This Row's Instructions\n"),"10px"),
+        change_margin(TextBox("instructions"),"10px"),
         Button("Save","save_stitch_instructions"),
         Button("Back","index")
          ])
@@ -201,9 +206,9 @@ def stitch_instructions(state:State)->Page:
 assert_equal(stitch_instructions(initial_test_state),
     Page(initial_test_state,[
         Header("Input Row/Stitch Details"),
-        "What Row Are You Working On?",
+        "What Row Are You Working On?\n",
         TextBox("row"),
-        "Write This Row's Instructions",
+        "\nWrite This Row's Instructions\n",
         TextBox("instructions"),
         Button("Save", "save_stitch_instructions"),
         Button("Back","index")
@@ -284,14 +289,14 @@ def additional_instructions(state:State)->Page:
         rendered additional_instructions page
      """
     return Page(state,[Header("Input Any Additional Details"),
-        "Did You Use Safety Eyes?",
-        CheckBox("safety_eyes"),
-        "Safety Eye Size in mm (Leave blank if not used)",
-        TextBox("safety_eye_size"),
-        "What Row Did You Add Your Eyes?",
-        TextBox("safety_eye_insert"),
-        "Did You Stuff Your Project?",
-        CheckBox("stuffing"),
+        bold("Did You Use Safety Eyes?"),
+        change_margin(CheckBox("safety_eyes"),"10px"),
+        change_margin(bold("\nSafety Eye Size in mm (Leave blank if not used)\n"),"10px"),
+        change_margin(TextBox("safety_eye_size"),"10px"),
+        change_margin(bold("\nWhat Row Did You Add Your Eyes?\n"),"10px"),
+        change_margin(TextBox("safety_eye_insert"),"10px"),
+        change_margin(bold("\nDid You Stuff Your Project?"),"10px"),
+        change_margin(CheckBox("stuffing"),"10px"),
         Button("Save","save_additional_instructions"),
         Button("Back","index")
          ])
@@ -367,12 +372,12 @@ def pattern_info(state:State)->Page:
     """
     return Page(state,[
         Header("Input Pattern Details"),
-        "Hook Size (mm)",
-        TextBox("hook_size"),
-        "Yarn Brand",
-        TextBox("yarn_brand"),
-        "Yarn Name",
-        TextBox("yarn_type"),
+        bold("Hook Size (mm)\n"),
+        change_margin(TextBox("hook_size"),"10px"),
+        change_margin(bold("\nYarn Brand\n"),"10px"),
+        change_margin(TextBox("yarn_brand"),"10px"),
+        change_margin(bold("\nYarn Name\n"),"10px"),
+        change_margin(TextBox("yarn_type"),"10px"),
         Button("Save","save_pattern_info"),
         Button("Back","index")
          ])
@@ -665,10 +670,10 @@ def update_instructions(state:State)->Page:
     """
     return Page(state, [
         Header("Update Row Instructions"),
-        "Which Row would you like to update?",
-        TextBox("row"),
-        "Input updated instructions",
-        TextBox("instructions"),
+        bold("Which Row would you like to update?\n"),
+        change_margin(TextBox("row"),"10px"),
+        change_margin(bold("\nInput updated instructions:\n"),"10px"),
+        change_margin(TextBox("instructions"),"10px"),
         Button("Save","save_update"),
         Button("Back","index")])
 
@@ -684,7 +689,7 @@ assert_equal(update_instructions(State([],
     [Header("Update Row Instructions"),
         "Which Row would you like to update?",
         TextBox("row"),
-        "Input updated instructions",
+        "Input updated instructions:",
         TextBox("instructions"),
         Button("Save","save_update"),
         Button("Back","index")]))
@@ -757,8 +762,8 @@ def delete_instructions(state:State)->Page:
     """
     return Page(state, [
         Header("Delete Row Instructions"),
-        "Which Row Would You Like to Delete?",
-        TextBox("row"),
+        bold("Which Row Would You Like to Delete?\n"),
+        change_margin(TextBox("row"),"10px"),
         Button("Save","delete_row"),
         Button("Back","index")])
 
