@@ -6,9 +6,10 @@ set_website_title("Crochet Pattern Generator")
 set_website_style("brutal")
 set_site_information(
     author="Emma Vernon",
-    description="Allows user's to input crochet pattern details and recieve a generated crochet pattern",
+    description="Allows user to input crochet pattern details & recieve a generated crochet pattern",
     sources="Thanks to Cisc 1""6 Blockpy, Drafter and ChatGPT",
-    planning=["plan.pdf", "design.pdf","LLM_Conversation1.pdf","CS1 Final Project 3_ Feedback (1) (1).pdf"],
+    planning=["plan.pdf", "design.pdf","LLM_Conversation1.pdf",
+              "CS1 Final Project 3_Feedback(1)(1).pdf"],
     links=["https://github.com/ejvernon/crochet-Pattern-generator/tree/main"]
     )
 hide_debug_information()
@@ -40,7 +41,7 @@ class CrochetInstructions:
         """
     row: str
     complete_row_instructions: str
-    
+
 @dataclass
 class SafetyEyes:
     """
@@ -226,7 +227,8 @@ assert_equal(stitch_instructions(initial_test_state),
 
 
 @route
-def save_additional_instructions(state:State, safety_eyes:bool, safety_eye_insert:str, safety_eye_size:str, stuffing:bool)-> Page:
+def save_additional_instructions(state:State, safety_eyes:bool, safety_eye_insert:str,
+                                 safety_eye_size:str, stuffing:bool)-> Page:
     """
     Displays the main page of the code Crochet Pattern Generator
     after saving additional instructions (special instructions)
@@ -416,14 +418,14 @@ def final_additional_details(state:State)->str:
         str: The added instructions converted to a string
     """
     final = ""
-    if state.special_instructions.safety_eyes.has_safety_eyes == True and state.special_instructions.stuffing == True :
-        final = "Place " + str(state.special_instructions.safety_eyes.size) + "mm " + "Safety Eyes in Row " + str(state.special_instructions.safety_eyes.row) + "\n" + "Stuff Project"
-    elif state.special_instructions.safety_eyes.has_safety_eyes == True and state.special_instructions.stuffing == False :
-        final = "Place " + str(state.special_instructions.safety_eyes.size) + "mm "+ "Safety Eyes in Row " + str(state.special_instructions.safety_eyes.row)
-    elif state.special_instructions.safety_eyes.has_safety_eyes == False and state.special_instructions.stuffing == True :
-        final = str("Stuff Project")
+    if state.special_instructions.safety_eyes.has_safety_eyes is True and state.special_instructions.stuffing is True:
+        final="Place "+str(state.special_instructions.safety_eyes.size)+"mm "+"Safety Eyes in Row "+str(state.special_instructions.safety_eyes.row)+"\n"+"Stuff Project"
+    elif state.special_instructions.safety_eyes.has_safety_eyes is True and state.special_instructions.stuffing is False:
+        final="Place "+str(state.special_instructions.safety_eyes.size)+"mm "+"Safety Eyes in Row "+str(state.special_instructions.safety_eyes.row)
+    elif state.special_instructions.safety_eyes.has_safety_eyes is False and state.special_instructions.stuffing is True:
+        final=str("Stuff Project")
     else:
-        final = ""
+        final=""
     return final
 
 #final_additional_details test 1: Eyes & Stuffing
@@ -540,16 +542,20 @@ crochet_instructions_test4 = State([],
   
 
 #final_instructions test 1
-assert_equal(final_instructions(crochet_instructions_test1),"Row 1: 6 sc in mr\nRow 2: 6 inc\nRow 3: 1 inc, 1 sc\n")
+assert_equal(final_instructions(crochet_instructions_test1),
+             "Row 1: 6 sc in mr\nRow 2: 6 inc\nRow 3: 1 inc, 1 sc\n")
 
 #final_instructions test 2
-assert_equal(final_instructions(crochet_instructions_test2),"Row 1: 6 sc in mr\nRow 2: 6 inc\n")
+assert_equal(final_instructions(crochet_instructions_test2),
+             "Row 1: 6 sc in mr\nRow 2: 6 inc\n")
 
 #final_instructions test 3
-assert_equal(final_instructions(crochet_instructions_test3),"Row 1: 6 sc in mr\n")
+assert_equal(final_instructions(crochet_instructions_test3),
+             "Row 1: 6 sc in mr\n")
 
 #final_instructions test 4
-assert_equal(final_instructions(crochet_instructions_test4),"")
+assert_equal(final_instructions(crochet_instructions_test4),
+             "")
 
 @route
 def final_crochet_instructions(state:State)->Page:
@@ -611,7 +617,8 @@ assert_equal(final_crochet_instructions(final_instructions_test3),
                  "Hook Size: 7 mm \n Yarn Used: Yarnsmiths Chenille Chunky\n" +
                  "Place 8mm Safety Eyes in Row 4\nStuff Project\nRow 1: 6 sc in mr\n",
                  Button("Back","index"),
-                 Download("Download Final Pattern", "pattern.txt", "Hook Size: 7 mm \n Yarn Used: Yarnsmiths Chenille Chunky\n" +
+                 Download("Download Final Pattern", "pattern.txt",
+                          "Hook Size: 7 mm \n Yarn Used: Yarnsmiths Chenille Chunky\n" +
                  "Place 8mm Safety Eyes in Row 4\nStuff Project\nRow 1: 6 sc in mr\n")
                  ]))
 #No inputs
