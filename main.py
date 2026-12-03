@@ -178,12 +178,11 @@ assert_equal(save_stitch_instructions(State([],
                                             0,
                                             SpecialInstructions(SafetyEyes("","",False),False),
                                             PatternDetails("","","")),"1","1 sc 1 inc"),
-                       
-Page(State([CrochetInstructions("1","1 sc 1 inc")],
-           1,
-           SpecialInstructions(SafetyEyes("","",False),False),
-           PatternDetails("","","")),
-                 [Header("Crochet Pattern Builder"),
+             Page(State([CrochetInstructions("1","1 sc 1 inc")],
+                        1,
+                        SpecialInstructions(SafetyEyes("","",False),False),
+                        PatternDetails("","","")),
+                  [Header("Crochet Pattern Builder"),
                    "What Would You Like To Do?",
                    Button("Add a Row", "stitch_instructions"),
                    Button("Update a Row", "update_instructions"),
@@ -369,7 +368,7 @@ assert_equal(save_pattern_info(State([],
                    Button("Insert Pattern Info", "pattern_info"),
                    Button("Insert Additional Instructions", "additional_instructions"),
                    Button("View Generated Instructions", "final_crochet_instructions")]))
-    
+
 @route
 def pattern_info(state:State)->Page:
     """
@@ -415,11 +414,18 @@ def final_additional_details(state:State)->str:
         str: The added instructions converted to a string
     """
     final = ""
-    if state.special_instructions.safety_eyes.has_safety_eyes is True and state.special_instructions.stuffing is True:
-        final="Place "+str(state.special_instructions.safety_eyes.size)+"mm "+"Safety Eyes in Row "+str(state.special_instructions.safety_eyes.row)+"\n"+"Stuff Project"
-    elif state.special_instructions.safety_eyes.has_safety_eyes is True and state.special_instructions.stuffing is False:
-        final="Place "+str(state.special_instructions.safety_eyes.size)+"mm "+"Safety Eyes in Row "+str(state.special_instructions.safety_eyes.row)
-    elif state.special_instructions.safety_eyes.has_safety_eyes is False and state.special_instructions.stuffing is True:
+    if (state.special_instructions.safety_eyes.has_safety_eyes and
+        state.special_instructions.stuffing):
+        final=("Place "+str(state.special_instructions.safety_eyes.size)+
+               "mm "+"Safety Eyes in Row "+str(state.special_instructions.safety_eyes.row)+
+               "\n"+"Stuff Project")
+    elif (state.special_instructions.safety_eyes.has_safety_eyes
+          and state.special_instructions.stuffing is False):
+        final=("Place "+str(state.special_instructions.safety_eyes.size)+
+               "mm "+"Safety Eyes in Row "+
+               str(state.special_instructions.safety_eyes.row))
+    elif (state.special_instructions.safety_eyes.has_safety_eyes is False
+          and state.special_instructions.stuffing):
         final=str("Stuff Project")
     else:
         final=""
@@ -463,7 +469,9 @@ def final_pattern_details(state:State)->str:
     if state.pattern_details.hook_size != "":
         final = "Hook size: " + str(state.pattern_details.hook_size) + " mm"
     if state.pattern_details.yarn_type != "" or state.pattern_details.yarn_brand != "":
-        final = final + " " + "\n" + " Yarn Used: " + state.pattern_details.yarn_brand + " " + state.pattern_details.yarn_type      
+        final = (final + " " + "\n" + " Yarn Used: " +
+                 state.pattern_details.yarn_brand + " "
+                 + state.pattern_details.yarn_type)
     return final
 
 #final_Pattern_details test 1:
@@ -512,7 +520,8 @@ def final_instructions(state:State)->str:
     """
     total = ""
     for instructions in state.total_instructions:
-        total = total + "Row " + str(instructions.row) + ": " + instructions.complete_row_instructions + "\n"
+        total = (total + "Row " + str(instructions.row) + ": " +
+                 instructions.complete_row_instructions + "\n")
     return total
 
 crochet_instructions_test1 = State([CrochetInstructions("1","6 sc in mr"),
@@ -565,12 +574,14 @@ def final_crochet_instructions(state:State)->Page:
         Page: rendered generated final crochet instructions
     """
     final = ""
-    final = final_pattern_details(state) + "\n" + final_additional_details(state) + "\n" + final_instructions(state)
+    final = (final_pattern_details(state) + "\n" +
+             final_additional_details(state) + "\n" +
+             final_instructions(state))
     return Page(state, [
         Header("Final Crochet Pattern"),
         final,
         Button("Back","index"),
-        Download("Download Final Pattern", "pattern.txt", final)])
+        Download("Download Final Pattern","pattern.txt",final)])
 
 final_instructions_test1 = State([CrochetInstructions("1","6 sc in mr")],
                                  0, SpecialInstructions(SafetyEyes("","",False),False),
@@ -737,7 +748,7 @@ def delete_row(state:State,row:int)->Page:
     state.current_row = state.current_row - 1
     return index(state)
 
-#delete one row 
+#delete one row
 assert_equal(delete_row(State([CrochetInstructions("1","1 sc"),
                                CrochetInstructions("2","2 sc")],
                               2,
@@ -803,6 +814,9 @@ assert_equal(delete_instructions(State([],
         "Which Row Number Would You Like to Delete?\n",
         TextBox("row"),
         Button("Save","delete_row"),
-        Button("Back","index")]))   
+        Button("Back","index")]))
 
-start_server(State([],1,SpecialInstructions(SafetyEyes("","",False),False), PatternDetails("","","")))
+start_server(State([],
+                   1,
+                   SpecialInstructions(SafetyEyes("","",False),False),
+                   PatternDetails("","","")))
