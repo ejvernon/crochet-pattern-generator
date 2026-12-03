@@ -8,8 +8,7 @@ set_site_information(
     author="Emma Vernon",
     description="Allows user's to input crochet pattern details and recieve a generated crochet pattern",
     sources="Thanks to Cisc 1""6 Blockpy, Drafter and ChatGPT",
-    planning=["plan.pdf", "design.pdf","LLM_Conversation1.pdf",
-              "CS1 Final Project 3_ Feedback (1) (1).pdf"],
+    planning=["plan.pdf", "design.pdf","LLM_Conversation1.pdf","CS1 Final Project 3_ Feedback (1) (1).pdf"],
     links=["https://github.com/ejvernon/crochet-Pattern-generator/tree/main"]
     )
 hide_debug_information()
@@ -23,8 +22,8 @@ padding: 10 px; }
 
 body {
   background-color:  mistyrose;
-  font-size: 20 px;
-  font-weight: bold;}
+  font-size: 26 px;
+  font-weight: bold; }
 
 #drafter-body-- {
   background-color: ivory }
@@ -114,7 +113,7 @@ def index(state:State)->Page:
     """
     return Page(state,[
         Header("Crochet Pattern Builder"),
-        "What would you like to do?\n",
+        "What Would You Like To Do?\n",
         Button("Add a Row","stitch_instructions"),
         Button("Update a Row","update_instructions"),
         Button("Delete a Row","delete_instructions"),
@@ -127,7 +126,7 @@ def index(state:State)->Page:
 assert_equal(index(initial_test_state),
              Page(initial_test_state,
                   [Header("Crochet Pattern Builder"),
-                   "What would you like to do?",
+                   "What Would You Like To Do?",
                    Button("Add a Row", "stitch_instructions"),
                    Button("Update a Row", "update_instructions"),
                    Button("Delete a Row", "delete_instructions"),
@@ -144,7 +143,7 @@ assert_equal(index(State([CrochetInstructions("1","1 sc, 1 inc, repeat around")]
                         SpecialInstructions(SafetyEyes("8","4",True),True),
                         PatternDetails("","","")),
                   [Header("Crochet Pattern Builder"),
-                   "What would you like to do?",
+                   "What Would You Like To Do?",
                    Button("Add a Row", "stitch_instructions"),
                    Button("Update a Row", "update_instructions"),
                    Button("Delete a Row", "delete_instructions"),
@@ -184,7 +183,7 @@ Page(State([CrochetInstructions("1","1 sc 1 inc")],
            SpecialInstructions(SafetyEyes("","",False),False),
            PatternDetails("","","")),
                  [Header("Crochet Pattern Builder"),
-                   "What would you like to do?",
+                   "What Would You Like To Do?",
                    Button("Add a Row", "stitch_instructions"),
                    Button("Update a Row", "update_instructions"),
                    Button("Delete a Row", "delete_instructions"),
@@ -207,7 +206,7 @@ def stitch_instructions(state:State)->Page:
         Header("Input Row/Stitch Details"),
         "What Row Are You Working On?\n",
         TextBox("row"),
-        "\nWrite This Row's Instructions\n",
+        "\nType This Row's Instructions:\n",
         TextBox("instructions"),
         Button("Save","save_stitch_instructions"),
         Button("Back","index")
@@ -219,7 +218,7 @@ assert_equal(stitch_instructions(initial_test_state),
         Header("Input Row/Stitch Details"),
         "What Row Are You Working On?\n",
         TextBox("row"),
-        "\nWrite This Row's Instructions\n",
+        "\nType This Row's Instructions:\n",
         TextBox("instructions"),
         Button("Save", "save_stitch_instructions"),
         Button("Back","index")
@@ -260,7 +259,7 @@ assert_equal(save_additional_instructions(State([],
                        SpecialInstructions(SafetyEyes("4","8",True),False),
                        PatternDetails("","","")),
                  [Header("Crochet Pattern Builder"),
-                   "What would you like to do?",
+                   "What Would You Like To Do?",
                    Button("Add a Row", "stitch_instructions"),
                    Button("Update a Row", "update_instructions"),
                    Button("Delete a Row", "delete_instructions"),
@@ -279,7 +278,7 @@ assert_equal(save_additional_instructions(State([],
                        SpecialInstructions(SafetyEyes("","",False),True),
                        PatternDetails("","","")),
                  [Header("Crochet Pattern Builder"),
-                   "What would you like to do?",
+                   "What Would You Like To Do?",
                    Button("Add a Row", "stitch_instructions"),
                    Button("Update a Row", "update_instructions"),
                    Button("Delete a Row", "delete_instructions"),
@@ -299,13 +298,13 @@ def additional_instructions(state:State)->Page:
         rendered additional_instructions page
      """
     return Page(state,[Header("Input Any Additional Details"),
-        "Did You Use Safety Eyes?",
+        "Did You Use Safety Eyes? (Click Checkbox If Yes, Leave Unchecked If No)\n",
         CheckBox("safety_eyes"),
-        "\nSafety Eye Size in mm (Leave blank if not used)\n",
+        "\nInput Safety Eye Size In mm (Leave Blank If Not Used)\n",
         TextBox("safety_eye_size"),
-        "\nWhat Row Did You Add Your Eyes?\n",
+        "\nWhat Row Did You Add Your Eyes? (Leave Blank If Not Used)\n",
         TextBox("safety_eye_insert"),
-        "\nDid You Stuff Your Project?",
+        "\nDid You Stuff Your Project? (Click Checkbox If Yes, Leave Unchecked If No)\n",
         CheckBox("stuffing"), "\n",
         Button("Save","save_additional_instructions"),
         Button("Back","index")
@@ -321,16 +320,17 @@ assert_equal(additional_instructions(State([],
                SpecialInstructions(SafetyEyes("","",False),False),
                PatternDetails("","","")),
         [Header("Input Any Additional Details"),
-        "Did You Use Safety Eyes?",
+        "Did You Use Safety Eyes? (Click Checkbox If Yes, Leave Unchecked If No)\n",
         CheckBox("safety_eyes"),
-        "Safety Eye Size in mm (Leave blank if not used)",
+        "\nInput Safety Eye Size In mm (Leave Blank If Not Used)\n",
         TextBox("safety_eye_size"),
-        "What Row Did You Add Your Eyes?",
+        "\nWhat Row Did You Add Your Eyes? (Leave Blank If Not Used)\n",
         TextBox("safety_eye_insert"),
-        "Did You Stuff Your Project?",
-        CheckBox("stuffing"),
+        "\nDid You Stuff Your Project? (Click Checkbox If Yes, Leave Unchecked If No)\n",
+        CheckBox("stuffing"), "\n",
         Button("Save","save_additional_instructions"),
-        Button("Back","index")]))
+        Button("Back","index")
+         ]))
          
 
 
@@ -362,7 +362,7 @@ assert_equal(save_pattern_info(State([],
             SpecialInstructions(SafetyEyes("","",False),False),
                    PatternDetails("7","Yarnsmiths","Chenille Chunky")),
                  [Header("Crochet Pattern Builder"),
-                   "What would you like to do?",
+                   "What Would You Like To Do?",
                    Button("Add a Row", "stitch_instructions"),
                    Button("Update a Row", "update_instructions"),
                    Button("Delete a Row", "delete_instructions"),
@@ -396,11 +396,11 @@ def pattern_info(state:State)->Page:
 assert_equal(pattern_info(initial_test_state),
     Page(initial_test_state,
         [Header("Input Pattern Details"),
-        "Hook Size (mm)",
+        "Hook Size (mm)\n",
         TextBox("hook_size"),
-        "Yarn Brand",
+        "\nYarn Brand\n",
         TextBox("yarn_brand"),
-        "Yarn Name",
+        "\nYarn Name\n",
         TextBox("yarn_type"),
         Button("Save","save_pattern_info"),
         Button("Back","index")]))
@@ -409,7 +409,7 @@ assert_equal(pattern_info(initial_test_state),
 
 def final_additional_details(state:State)->str:
     """
-    parses the SpecialInstructions and converts stro a string
+    parses the SpecialInstructions and converts into a string
     Args:
         state(State): current state of application
     Returns: 
@@ -454,7 +454,7 @@ assert_equal(final_additional_details(State([],
 
 def final_pattern_details(state:State)->str:
     """
-    parses the PatternDetails and converts stro a string
+    parses the PatternDetails and converts into a string
     Args:
         state(State): current state of application
     Returns: 
@@ -650,7 +650,7 @@ assert_equal(save_update(State([CrochetInstructions("1","1 sc")],
              SpecialInstructions(SafetyEyes("","",False),False),
                PatternDetails("","","")),
                  [Header("Crochet Pattern Builder"),
-                   "What would you like to do?",
+                   "What Would You Like To Do?",
                    Button("Add a Row", "stitch_instructions"),
                    Button("Update a Row", "update_instructions"),
                    Button("Delete a Row", "delete_instructions"),
@@ -669,7 +669,7 @@ assert_equal(save_update(State([CrochetInstructions("1","1 sc"),
                 SpecialInstructions(SafetyEyes("","",False),False),
                 PatternDetails("","","")),
                  [Header("Crochet Pattern Builder"),
-                   "What would you like to do?",
+                   "What Would You Like To Do?",
                    Button("Add a Row", "stitch_instructions"),
                    Button("Update a Row", "update_instructions"),
                    Button("Delete a Row", "delete_instructions"),
@@ -690,7 +690,7 @@ def update_instructions(state:State)->Page:
         Header("Update Row Instructions"),
         "Which Row Number Would You Like To Update?\n",
         TextBox("row"),
-        "\nInput updated instructions:\n",
+        "\nType Updated Instructions:\n",
         TextBox("instructions"),
         Button("Save","save_update"),
         Button("Back","index")])
@@ -707,7 +707,7 @@ assert_equal(update_instructions(State([],
     [Header("Update Row Instructions"),
         "Which Row Number Would You Like To Update?\n",
         TextBox("row"),
-        "Input Updated Instructions:",
+        "Type Updated Instructions:",
         TextBox("instructions"),
         Button("Save","save_update"),
         Button("Back","index")]))
@@ -743,7 +743,7 @@ assert_equal(delete_row(State([CrochetInstructions("1","1 sc"),
                SpecialInstructions(SafetyEyes("","",False),False),
                PatternDetails("","","")),
                  [Header("Crochet Pattern Builder"),
-                   "What would you like to do?",
+                   "What Would You Like To Do?",
                    Button("Add a Row", "stitch_instructions"),
                    Button("Update a Row", "update_instructions"),
                    Button("Delete a Row", "delete_instructions"),
@@ -761,7 +761,7 @@ assert_equal(delete_row(State([CrochetInstructions("1","1 sc")],
                SpecialInstructions(SafetyEyes("","",False),False),
                PatternDetails("","","")),
                  [Header("Crochet Pattern Builder"),
-                   "What would you like to do?",
+                   "What Would You Like To Do?",
                    Button("Add a Row", "stitch_instructions"),
                    Button("Update a Row", "update_instructions"),
                    Button("Delete a Row", "delete_instructions"),
