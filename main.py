@@ -8,8 +8,9 @@ set_site_information(
     author="Emma Vernon",
     description="Allow user to input crochet pattern details & recieve a generated crochet pattern",
     sources="Thanks to Cisc 1""6 Blockpy, Drafter and ChatGPT",
-    planning=["plan.pdf", "design.pdf","LLM_Conversation1.pdf",
-              "CS1 Final Project 3_Feedback(1)(1).pdf"],
+    planning=["plan.pdf", "design.pdf","LLM_Conversation1 (1).pdf",
+              "CS1 Final Project 3_Feedback(1)(1).pdf",
+             "Update.pdf],
     links=["https://github.com/ejvernon/crochet-Pattern-generator/tree/main"]
     )
 hide_debug_information()
