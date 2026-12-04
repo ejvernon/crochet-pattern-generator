@@ -1,3 +1,3 @@
 # drafter-deployment-template-v1
 Your first Drafter website!
-https://drive.google.com/drive/home?dmr=1&ec=wgc-drive-%5Bmodule%5D-goto
+https://drive.google.com/file/d/1i3KbQWjElO_lhtSNwME5gKaDfzgh0Lu-/view?t=5.756
